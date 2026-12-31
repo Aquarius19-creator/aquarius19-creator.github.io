@@ -1,226 +1,1284 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aquarius19 Studio — Ứng dụng di động dành cho gia đình Việt</title>
-  <meta name="description" content="Trang chủ chính thức các ứng dụng Android của Aquarius19: Nhật Ký Gia Đình &amp; Gia Phả 5 Đời, Nhật Ký Của Con, và Tinh Hoa Mệnh Lý." />
+  <title>CraftbugVN (Aquarius19 Studio) — Ứng dụng di động dành cho gia đình Việt</title>
+  <meta name="description" content="Trang chủ chính thức của CraftbugVN (Aquarius19 Studio). Nhà phát triển ứng dụng Android: Nhật Ký Gia Đình &amp; Gia Phả 5 Đời, Nhật Ký Của Con và Tinh Hoa Mệnh Lý." />
+  <meta name="theme-color" content="#0b0f17" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M18 39c0-9 6.5-16 15.5-16 4.8 0 8.5 1.8 11.2 4.8l-5.2 4.6c-1.5-1.6-3.4-2.5-5.8-2.5-4.9 0-8.4 3.7-8.4 9.1s3.5 9.1 8.4 9.1c2.7 0 4.8-1 6.4-2.9l5.2 4.4C42.3 53.2 38.2 55 33 55 24 55 18 48.2 18 39z' fill='%23f5b451'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-hover: #263449;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.14);
-      --border: rgba(148, 163, 184, 0.18);
-      --radius: 16px;
+      --bg: #080c14;
+      --bg-elevated: #0f1623;
+      --surface: rgba(17, 24, 39, 0.72);
+      --surface-solid: #111827;
+      --surface-hover: rgba(30, 41, 59, 0.85);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(245, 180, 81, 0.34);
+      --text: #f3f6fb;
+      --text-soft: #c5d0e0;
+      --muted: #8b9bb4;
+      --gold: #f5b451;
+      --gold-deep: #d98f2b;
+      --gold-soft: rgba(245, 180, 81, 0.12);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.12);
+      --nav-bg: rgba(8, 12, 20, 0.78);
+      --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --maxw: 1120px;
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --surface: #ffffff;
-        --surface-hover: #f1f5f9;
-        --text: #0f172a;
-        --muted: #475569;
-        --accent: #b45309;
-        --accent-soft: rgba(180, 83, 9, 0.1);
-        --border: rgba(15, 23, 42, 0.12);
-      }
+
+    html[data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-elevated: #ffffff;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-hover: #f9fafc;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(180, 83, 9, 0.32);
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --gold: #b45309;
+      --gold-deep: #92400e;
+      --gold-soft: rgba(180, 83, 9, 0.1);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.1);
+      --violet: #6d28d9;
+      --violet-soft: rgba(109, 40, 217, 0.09);
+      --nav-bg: rgba(246, 247, 251, 0.82);
+      --shadow-lg: 0 24px 54px -22px rgba(15, 23, 42, 0.16);
+      --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.1);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
       min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Ambient background mesh */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient::before {
+      content: "";
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(245, 180, 81, 0.18) 0%, rgba(245, 180, 81, 0.04) 45%, transparent 72%);
+      filter: blur(18px);
+    }
+    .ambient::after {
+      content: "";
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      bottom: -240px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+      filter: blur(24px);
+    }
+    .grid-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
+    }
+
     .container {
-      max-width: 960px;
+      width: 100%;
+      max-width: var(--maxw);
       margin: 0 auto;
-      padding: 48px 20px 64px;
+      padding: 0 22px;
     }
-    header {
-      text-align: center;
-      margin-bottom: 44px;
+
+    /* Sticky Glass Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
     }
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 14px;
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
     }
-    h1 {
-      font-size: clamp(1.9rem, 4vw, 2.6rem);
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-    header p {
-      max-width: 640px;
-      margin: 0 auto;
-      color: var(--muted);
       font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
-    .grid {
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      margin-bottom: 40px;
+      place-items: center;
+      background: linear-gradient(135deg, #1b2538 0%, #0f172a 100%);
+      border: 1px solid rgba(245, 180, 81, 0.35);
+      box-shadow: 0 6px 18px -6px rgba(245, 180, 81, 0.35);
+      flex-shrink: 0;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+    .brand-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+    .nav-links {
       display: flex;
-      flex-direction: column;
-      transition: transform 0.15s ease, background 0.15s ease;
+      align-items: center;
+      gap: 6px;
     }
-    .card:hover {
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .nav-links a:hover {
       background: var(--surface-hover);
-      transform: translateY(-2px);
+      color: var(--text);
     }
-    .card-icon {
-      font-size: 2rem;
-      margin-bottom: 12px;
-    }
-    .card h2 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      flex: 1;
-      margin-bottom: 18px;
-    }
-    .pkg {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: rgba(148, 163, 184, 0.12);
-      padding: 4px 8px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-bottom: 16px;
-    }
-    .links {
+    .nav-controls {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
     }
-    a.btn {
+    .ctrl-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 9px 14px;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+    .ctrl-icon {
+      width: 36px;
+      padding: 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      margin-bottom: 22px;
+    }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px var(--emerald-soft);
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5.2vw, 3.65rem);
+      font-weight: 800;
+      letter-spacing: -0.032em;
+      line-height: 1.12;
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(120deg, #f5b451 0%, #fcd38d 52%, #e89b2d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html[data-theme="light"] .hero h1 .accent {
+      background: linear-gradient(120deg, #b45309 0%, #d97706 60%, #92400e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.lead {
+      font-size: clamp(1rem, 1.8vw, 1.16rem);
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 46px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
       border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text);
-      transition: opacity 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
-    a.btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
     }
-    a.btn:hover { opacity: 0.9; }
-    .info-box {
+    .btn-primary {
+      background: linear-gradient(135deg, #f5b451 0%, #e0962a 100%);
+      border-color: rgba(245, 180, 81, 0.7);
+      color: #111827;
+      box-shadow: 0 12px 28px -10px rgba(245, 180, 81, 0.55);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #fbc268 0%, #ea9f32 100%);
+      color: #0b0f17;
+      box-shadow: 0 16px 34px -10px rgba(245, 180, 81, 0.65);
+    }
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    /* Stats strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      max-width: 820px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-card);
+    }
+    .stat-item {
+      background: var(--surface-solid);
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .stat-val.gold { color: var(--gold); }
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Section Headings */
+    section.block {
+      padding: 56px 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 540px;
+    }
+
+    /* Featured App Card */
+    .featured-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 28px;
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .featured-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(245, 180, 81, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .app-icon.amber {
+      background: linear-gradient(135deg, rgba(245, 180, 81, 0.22) 0%, rgba(180, 83, 9, 0.35) 100%);
+      border-color: rgba(245, 180, 81, 0.45);
+      color: var(--gold);
+    }
+    .app-icon.sky {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(14, 116, 144, 0.3) 100%);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--sky);
+    }
+    .app-icon.violet {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.22) 0%, rgba(109, 40, 217, 0.3) 100%);
+      border-color: rgba(167, 139, 250, 0.38);
+      color: var(--violet);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    .status-badge.live {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+    .status-badge.suite {
+      background: var(--sky-soft);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .status-badge.culture {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+    }
+    .app-name {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .pkg-pill {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+    .app-desc {
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      line-height: 1.68;
+      margin-bottom: 18px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: rgba(148, 163, 184, 0.09);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    /* Visual mockup panel on right of featured card */
+    .preview-panel {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.95) 0%, rgba(28, 25, 23, 0.92) 100%);
+      border: 1px solid rgba(245, 180, 81, 0.28);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      color: #f8fafc;
+      position: relative;
+      z-index: 1;
+    }
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .stars { color: #fbbf24; letter-spacing: 1px; }
+    .tree-viz {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+    }
+    .tree-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .tree-node {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid rgba(245, 180, 81, 0.35);
+      background: rgba(245, 180, 81, 0.12);
+      color: #fde68a;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .tree-node.male {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+    }
+    .tree-node.female {
+      border-color: rgba(244, 114, 182, 0.4);
+      background: rgba(244, 114, 182, 0.12);
+      color: #fbcfe8;
+    }
+    .tree-line {
+      width: 1.5px;
+      height: 12px;
+      background: rgba(245, 180, 81, 0.45);
+    }
+    .preview-foot {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 12px;
+      text-align: center;
+    }
+    .preview-foot strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #f5b451;
+    }
+    .preview-foot span {
+      font-size: 0.68rem;
+      color: #94a3b8;
+    }
+
+    /* Secondary App Cards Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      padding: 26px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .app-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+    .app-card h3 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    /* Trust / Privacy Grid */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .trust-card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
     }
-    .info-box h3 {
-      font-size: 1.05rem;
+    .trust-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 180, 81, 0.28);
+    }
+    .trust-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
       margin-bottom: 8px;
     }
-    .info-box p, .info-box li {
+    .trust-card p {
+      font-size: 0.9rem;
       color: var(--muted);
-      font-size: 0.94rem;
+      line-height: 1.62;
     }
-    .info-box ul {
-      padding-left: 18px;
-      margin-top: 6px;
+
+    /* Support Box */
+    .support-card {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
     }
-    .info-box a { color: var(--accent); text-decoration: none; }
-    .info-box a:hover { text-decoration: underline; }
+    .support-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .support-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.16s ease, transform 0.14s ease;
+    }
+    .support-row:hover {
+      border-color: var(--border-strong);
+      transform: translateX(2px);
+    }
+    .support-row small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .support-row strong {
+      font-size: 0.88rem;
+      color: var(--gold);
+      word-break: break-all;
+    }
+
+    /* Footer */
     footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
+      margin-top: 32px;
       border-top: 1px solid var(--border);
-      padding-top: 22px;
+      padding: 28px 0 42px;
     }
-    footer a { color: var(--accent); text-decoration: none; }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .featured-card,
+      .support-card {
+        grid-template-columns: 1fr;
+      }
+      .apps-grid,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+    @media (max-width: 520px) {
+      .hero {
+        padding: 50px 0 40px;
+      }
+      .featured-card,
+      .app-card,
+      .support-card {
+        padding: 22px;
+      }
+      .tree-node {
+        font-size: 0.68rem;
+        padding: 6px 8px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">Aquarius19 • Nhà phát triển Android</div>
-      <h1>Ứng dụng di động dành cho gia đình Việt</h1>
-      <p>Trang chủ chính thức giới thiệu các ứng dụng Android do Aquarius19 phát triển, kèm đường dẫn Chính sách quyền riêng tư và thông tin hỗ trợ người dùng.</p>
-    </header>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grid-pattern" aria-hidden="true"></div>
 
-    <section class="grid" aria-label="Danh sách ứng dụng">
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">🏯</div>
-        <h2>Nhật Ký Gia Đình &amp; Gia Phả 5 Đời</h2>
-        <span class="pkg">com.giadinh.nhatky.play</span>
-        <p>Lưu giữ kỷ niệm gia đình, quản lý cây gia phả 5 đời, ngày giỗ – lễ Tết, tài chính gia đình và sao lưu an toàn lên Google Drive cá nhân.</p>
-        <div class="links">
-          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.giadinh.nhatky.play" target="_blank" rel="noopener">Google Play</a>
-          <a class="btn" href="https://craftbugvn.io.vn/nhatkygiadinh-privacy/">Chính sách bảo mật</a>
-        </div>
-      </article>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="CraftbugVN Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M18.2 7.3A7.5 7.5 0 1 0 18.2 16.7" stroke="#f5b451" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="17.5" cy="7" r="2.2" fill="#38bdf8" />
+          </svg>
+        </span>
+        <span>
+          CraftbugVN
+          <span class="brand-sub">Aquarius19 Studio</span>
+        </span>
+      </a>
 
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">👶</div>
-        <h2>Nhật Ký Của Con</h2>
-        <span class="pkg">Nhật ký &amp; theo dõi bé</span>
-        <p>Ghi lại hành trình lớn khôn của con mỗi ngày: cột mốc phát triển, hình ảnh đáng nhớ, lịch tiêm chủng và những khoảnh khắc yêu thương.</p>
-        <div class="links">
-          <a class="btn" href="https://craftbugvn.io.vn/nhatkycuacon-privacy/">Chính sách bảo mật</a>
-        </div>
-      </article>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#apps" data-i18n="nav_apps">Ứng dụng</a>
+        <a href="#privacy" data-i18n="nav_privacy">Quyền riêng tư</a>
+        <a href="#support" data-i18n="nav_support">Hỗ trợ</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+      </nav>
 
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">☯️</div>
-        <h2>Tinh Hoa Mệnh Lý</h2>
-        <span class="pkg">com.tinhhoamenhly.app</span>
-        <p>Ứng dụng tra cứu Tử Vi Đẩu Số, Thần Số Học, Hoàng Đạo, Sim/CCCD, Lịch Âm Dương và văn hóa các dân tộc Việt Nam theo hướng trực quan, dễ hiểu.</p>
-        <div class="links">
-          <a class="btn" href="https://craftbugvn.io.vn/tinhhoamenhly-privacy/">Chính sách bảo mật</a>
+      <div class="nav-controls">
+        <button class="ctrl-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+        <button class="ctrl-btn ctrl-icon" id="themeToggle" type="button" aria-label="Toggle theme" title="Light / Dark">
+          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span data-i18n="hero_badge">CraftbugVN • Nhà phát triển Android độc lập</span>
         </div>
-      </article>
+        <h1>
+          <span data-i18n="hero_title_1">Lưu giữ giá trị gia đình,</span><br />
+          <span class="accent" data-i18n="hero_title_2">trân trọng từng thế hệ</span>
+        </h1>
+        <p class="lead" data-i18n="hero_lead">
+          Trang chủ chính thức của CraftbugVN (Aquarius19 Studio) — phát triển các ứng dụng Android tinh tế, chú trọng quyền riêng tư, lưu trữ cục bộ an toàn và trải nghiệm giàu bản sắc Việt.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.giadinh.nhatky.play" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.6 2.3a1 1 0 0 0-.6.9v17.6a1 1 0 0 0 .6.9l.1.1 9.9-9.9v-.2L3.7 2.2l-.1.1zm13.2 13.2L13.5 12l3.3-3.5.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.2zM13.5 12L3.7 21.8c.4.4 1 .4 1.7 0l11.5-6.5L13.5 12zm0 0l3.4-3.3L5.4 2.2c-.7-.4-1.3-.4-1.7 0L13.5 12z"/>
+            </svg>
+            <span data-i18n="cta_play">Tải trên Google Play</span>
+          </a>
+          <a class="btn" href="#privacy" data-i18n="cta_privacy">Chính sách &amp; Bảo mật</a>
+          <a class="btn" href="#support" data-i18n="cta_contact">Liên hệ hỗ trợ</a>
+        </div>
+
+        <div class="stats-strip" role="list">
+          <div class="stat-item" role="listitem">
+            <div class="stat-val gold">5.0 ★</div>
+            <div class="stat-label" data-i18n="stat_rating">Đánh giá Google Play</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-val">3</div>
+            <div class="stat-label" data-i18n="stat_apps">Ứng dụng hệ sinh thái</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-val">VI · EN · ZH</div>
+            <div class="stat-label" data-i18n="stat_langs">Đa ngôn ngữ tự động</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-val">Local-First</div>
+            <div class="stat-label" data-i18n="stat_privacy">Sao lưu Drive cá nhân</div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="info-box" id="terms">
-      <h3>Hỗ trợ người dùng &amp; Quyền riêng tư</h3>
-      <ul>
-        <li><strong>Email hỗ trợ nhà phát triển:</strong> <a href="mailto:nghiaha200@gmail.com">nghiaha200@gmail.com</a></li>
-        <li><strong>Tệp xác minh quảng cáo:</strong> <a href="/app-ads.txt">app-ads.txt</a></li>
-        <li><strong>Quyền truy cập Google Drive (Nhật Ký Gia Đình):</strong> Ứng dụng chỉ truy cập các tệp sao lưu do chính người dùng tạo trên Google Drive cá nhân khi người dùng chủ động đăng nhập và kích hoạt sao lưu/khôi phục.</li>
-      </ul>
+    <!-- Apps Showcase -->
+    <section class="block" id="apps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="apps_kicker">Hệ sinh thái ứng dụng</div>
+            <h2 class="section-title" data-i18n="apps_title">Sản phẩm nổi bật</h2>
+          </div>
+          <p class="section-desc" data-i18n="apps_desc">
+            Mỗi ứng dụng đều đi kèm Chính sách quyền riêng tư minh bạch và hỗ trợ trực tiếp từ nhà phát triển.
+          </p>
+        </div>
+
+        <!-- Featured App -->
+        <article class="featured-card">
+          <div style="display:flex; flex-direction:column;">
+            <div class="app-header">
+              <div class="app-icon amber" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3L3 9h18l-9-6z"/>
+                  <path d="M5 10v9M9 10v9M15 10v9M19 10v9"/>
+                  <path d="M3 19h18"/>
+                </svg>
+              </div>
+              <div>
+                <span class="status-badge live">● <span data-i18n="badge_live">Đang phát hành trên Google Play</span></span>
+                <h3 class="app-name" data-i18n="app1_name">Nhật Ký Gia Đình &amp; Gia Phả 5 Đời</h3>
+                <span class="pkg-pill">com.giadinh.nhatky.play</span>
+              </div>
+            </div>
+
+            <p class="app-desc" data-i18n="app1_desc">
+              Lưu giữ trọn vẹn kỷ niệm, hình ảnh, lời dặn dò và cây gia phả 5 đời cho cả gia đình. Tích hợp nhắc ngày giỗ – lễ Tết âm lịch, quỹ tài chính gia đình, 9+ giao diện nghệ thuật (Hoàng Gia Việt, 12 Cung Hoàng Đạo, Thần Thoại...) và sao lưu bảo mật lên Google Drive cá nhân của riêng bạn.
+            </p>
+
+            <div class="chips">
+              <span class="chip" data-i18n="app1_c1">Cây gia phả 5 đời</span>
+              <span class="chip" data-i18n="app1_c2">Lịch Âm &amp; Ngày giỗ</span>
+              <span class="chip" data-i18n="app1_c3">Sao lưu Google Drive</span>
+              <span class="chip" data-i18n="app1_c4">Âm thanh Hi-Fi</span>
+              <span class="chip" data-i18n="app1_c5">Hỗ trợ VI / EN / 中文</span>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.giadinh.nhatky.play" target="_blank" rel="noopener" data-i18n="btn_google_play">
+                Mở trên Google Play
+              </a>
+              <a class="btn btn-sm" href="https://craftbugvn.io.vn/nhatkygiadinh-privacy/" data-i18n="btn_privacy">
+                Chính sách bảo mật
+              </a>
+            </div>
+          </div>
+
+          <div class="preview-panel" aria-hidden="true">
+            <div class="preview-top">
+              <span>FAMILY LINEAGE • 5 GENERATIONS</span>
+              <span class="stars">★★★★★</span>
+            </div>
+            <div class="tree-viz">
+              <div class="tree-row">
+                <div class="tree-node">Đời 1 · Tổ Tiên</div>
+              </div>
+              <div class="tree-line"></div>
+              <div class="tree-row">
+                <div class="tree-node male">Ông Nội</div>
+                <div class="tree-node female">Bà Nội</div>
+              </div>
+              <div class="tree-line"></div>
+              <div class="tree-row">
+                <div class="tree-node male">Bố</div>
+                <div class="tree-node female">Mẹ</div>
+                <div class="tree-node male">Chú / Bác</div>
+              </div>
+              <div class="tree-line"></div>
+              <div class="tree-row">
+                <div class="tree-node female">Con gái</div>
+                <div class="tree-node male">Con trai</div>
+              </div>
+            </div>
+            <div class="preview-foot">
+              <div>
+                <strong>100%</strong>
+                <span data-i18n="pv_offline">Chạy offline</span>
+              </div>
+              <div>
+                <strong>appData</strong>
+                <span data-i18n="pv_drive">Drive riêng tư</span>
+              </div>
+              <div>
+                <strong>9+ Themes</strong>
+                <span data-i18n="pv_themes">Sáng / Tối</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Secondary Apps -->
+        <div class="apps-grid">
+          <article class="app-card">
+            <div class="app-header">
+              <div class="app-icon sky" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20c4.5-2.7 8-6.4 8-11a4.5 4.5 0 0 0-8-2.8A4.5 4.5 0 0 0 4 9c0 4.6 3.5 8.3 8 11z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="status-badge suite" data-i18n="badge_baby">Nhật ký &amp; Theo dõi bé</span>
+                <h3 data-i18n="app2_name">Nhật Ký Của Con</h3>
+                <span class="pkg-pill">nhatkycuacon</span>
+              </div>
+            </div>
+            <p class="app-desc" data-i18n="app2_desc">
+              Ghi lại hành trình lớn khôn của con mỗi ngày: cột mốc phát triển, album ảnh đáng nhớ, lịch tiêm chủng và những khoảnh khắc yêu thương được lưu giữ riêng tư trong gia đình.
+            </p>
+            <div class="chips">
+              <span class="chip" data-i18n="app2_c1">Cột mốc phát triển</span>
+              <span class="chip" data-i18n="app2_c2">Lịch tiêm chủng</span>
+              <span class="chip" data-i18n="app2_c3">Album kỷ niệm</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="https://craftbugvn.io.vn/nhatkycuacon-privacy/" data-i18n="btn_privacy">
+                Chính sách bảo mật
+              </a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-header">
+              <div class="app-icon violet" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 3a4.5 4.5 0 0 0 0 9 4.5 4.5 0 0 1 0 9"/>
+                  <circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none"/>
+                  <circle cx="12" cy="16.5" r="1.1" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <div>
+                <span class="status-badge culture" data-i18n="badge_culture">Văn hóa &amp; Tra cứu</span>
+                <h3 data-i18n="app3_name">Tinh Hoa Mệnh Lý</h3>
+                <span class="pkg-pill">com.tinhhoamenhly.app</span>
+              </div>
+            </div>
+            <p class="app-desc" data-i18n="app3_desc">
+              Ứng dụng tra cứu Tử Vi Đẩu Số, Thần Số Học, 12 Cung Hoàng Đạo, Sim/CCCD, Lịch Âm Dương và bản sắc văn hóa các dân tộc Việt Nam theo hướng trực quan, hiện đại và dễ hiểu.
+            </p>
+            <div class="chips">
+              <span class="chip" data-i18n="app3_c1">Tử Vi Đẩu Số</span>
+              <span class="chip" data-i18n="app3_c2">Thần Số Học</span>
+              <span class="chip" data-i18n="app3_c3">Lịch Âm Dương</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="https://craftbugvn.io.vn/tinhhoamenhly-privacy/" data-i18n="btn_privacy">
+                Chính sách bảo mật
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <footer>
-      <p>© 2027 CraftbugVN (Aquarius19 Studio) • Liên hệ: <a href="mailto:nghiaha200@gmail.com">nghiaha200@gmail.com</a></p>
-    </footer>
-  </div>
+    <!-- Privacy & Google Drive Transparency -->
+    <section class="block" id="privacy">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="priv_kicker">Minh bạch dữ liệu</div>
+            <h2 class="section-title" data-i18n="priv_title">Quyền riêng tư đặt lên hàng đầu</h2>
+          </div>
+          <p class="section-desc" data-i18n="priv_desc">
+            Dữ liệu gia đình của bạn thuộc về chính bạn. Chúng tôi cam kết không bán dữ liệu cá nhân và minh bạch mọi quyền truy cập.
+          </p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h3 data-i18n="t1_title">Lưu trữ cục bộ (Local-First)</h3>
+            <p data-i18n="t1_desc">
+              Toàn bộ cây gia phả, hình ảnh, ghi chú và tài chính gia đình được lưu trực tiếp trên thiết bị của người dùng. Chúng tôi không lưu trữ hồ sơ gia đình trên máy chủ trung gian.
+            </p>
+          </div>
+
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="t2_title">Quyền Google Drive (appDataFolder)</h3>
+            <p data-i18n="t2_desc">
+              Trong Nhật Ký Gia Đình, quyền Google Drive chỉ được dùng khi người dùng chủ động đăng nhập để sao lưu/khôi phục tệp riêng của ứng dụng trong thư mục ẩn — không đọc hay chỉnh sửa bất kỳ tệp Drive cá nhân nào khác.
+            </p>
+          </div>
+
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 data-i18n="t3_title">Tuân thủ Google Play &amp; AdMob</h3>
+            <p data-i18n="t3_desc">
+              Chính sách quảng cáo, thanh toán Google Play Billing và tệp xác minh app-ads.txt được công khai đầy đủ trên tên miền chính thức craftbugvn.io.vn.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Support -->
+    <section class="block" id="support">
+      <div class="container">
+        <div class="support-card">
+          <div>
+            <div class="section-kicker" data-i18n="sup_kicker">Liên hệ &amp; Xác minh</div>
+            <h2 class="section-title" style="margin-bottom:10px;" data-i18n="sup_title">Cần hỗ trợ hoặc góp ý?</h2>
+            <p class="section-desc" data-i18n="sup_desc">
+              Mọi yêu cầu hỗ trợ kỹ thuật, khôi phục dữ liệu, quyền riêng tư hoặc hợp tác xin gửi email cho chúng tôi. Chúng tôi phản hồi sớm nhất trong vòng 24–48 giờ làm việc.
+            </p>
+          </div>
+
+          <div class="support-list">
+            <a class="support-row" href="mailto:support@craftbugvn.io.vn">
+              <div>
+                <small data-i18n="sup_email_official">Email hỗ trợ chính thức</small>
+                <strong>support@craftbugvn.io.vn</strong>
+              </div>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="support-row" href="mailto:nghiaha200@gmail.com">
+              <div>
+                <small data-i18n="sup_email_dev">Email nhà phát triển</small>
+                <strong>nghiaha200@gmail.com</strong>
+              </div>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="support-row" href="/app-ads.txt">
+              <div>
+                <small data-i18n="sup_ads">Tệp xác minh quảng cáo AdMob</small>
+                <strong>craftbugvn.io.vn/app-ads.txt</strong>
+              </div>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2027 <strong>CraftbugVN</strong> (Aquarius19 Studio) • Hà Xuân Nghĩa • <span data-i18n="footer_rights">All rights reserved.</span></p>
+      <div class="footer-links">
+        <a href="https://craftbugvn.io.vn/nhatkygiadinh-privacy/" data-i18n="footer_priv1">Bảo mật Nhật Ký Gia Đình</a>
+        <a href="https://craftbugvn.io.vn/nhatkycuacon-privacy/" data-i18n="footer_priv2">Bảo mật Nhật Ký Của Con</a>
+        <a href="https://craftbugvn.io.vn/tinhhoamenhly-privacy/" data-i18n="footer_priv3">Bảo mật Tinh Hoa Mệnh Lý</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const i18n = {
+      vi: {
+        nav_apps: "Ứng dụng",
+        nav_privacy: "Quyền riêng tư",
+        nav_support: "Hỗ trợ",
+        hero_badge: "CraftbugVN • Nhà phát triển Android độc lập",
+        hero_title_1: "Lưu giữ giá trị gia đình,",
+        hero_title_2: "trân trọng từng thế hệ",
+        hero_lead: "Trang chủ chính thức của CraftbugVN (Aquarius19 Studio) — phát triển các ứng dụng Android tinh tế, chú trọng quyền riêng tư, lưu trữ cục bộ an toàn và trải nghiệm giàu bản sắc Việt.",
+        cta_play: "Tải trên Google Play",
+        cta_privacy: "Chính sách & Bảo mật",
+        cta_contact: "Liên hệ hỗ trợ",
+        stat_rating: "Đánh giá Google Play",
+        stat_apps: "Ứng dụng hệ sinh thái",
+        stat_langs: "Đa ngôn ngữ tự động",
+        stat_privacy: "Sao lưu Drive cá nhân",
+        apps_kicker: "Hệ sinh thái ứng dụng",
+        apps_title: "Sản phẩm nổi bật",
+        apps_desc: "Mỗi ứng dụng đều đi kèm Chính sách quyền riêng tư minh bạch và hỗ trợ trực tiếp từ nhà phát triển.",
+        badge_live: "Đang phát hành trên Google Play",
+        app1_name: "Nhật Ký Gia Đình & Gia Phả 5 Đời",
+        app1_desc: "Lưu giữ trọn vẹn kỷ niệm, hình ảnh, lời dặn dò và cây gia phả 5 đời cho cả gia đình. Tích hợp nhắc ngày giỗ – lễ Tết âm lịch, quỹ tài chính gia đình, 9+ giao diện nghệ thuật (Hoàng Gia Việt, 12 Cung Hoàng Đạo, Thần Thoại...) và sao lưu bảo mật lên Google Drive cá nhân của riêng bạn.",
+        app1_c1: "Cây gia phả 5 đời",
+        app1_c2: "Lịch Âm & Ngày giỗ",
+        app1_c3: "Sao lưu Google Drive",
+        app1_c4: "Âm thanh Hi-Fi",
+        app1_c5: "Hỗ trợ VI / EN / 中文",
+        btn_google_play: "Mở trên Google Play",
+        btn_privacy: "Chính sách bảo mật",
+        pv_offline: "Chạy offline",
+        pv_drive: "Drive riêng tư",
+        pv_themes: "Sáng / Tối",
+        badge_baby: "Nhật ký & Theo dõi bé",
+        app2_name: "Nhật Ký Của Con",
+        app2_desc: "Ghi lại hành trình lớn khôn của con mỗi ngày: cột mốc phát triển, album ảnh đáng nhớ, lịch tiêm chủng và những khoảnh khắc yêu thương được lưu giữ riêng tư trong gia đình.",
+        app2_c1: "Cột mốc phát triển",
+        app2_c2: "Lịch tiêm chủng",
+        app2_c3: "Album kỷ niệm",
+        badge_culture: "Văn hóa & Tra cứu",
+        app3_name: "Tinh Hoa Mệnh Lý",
+        app3_desc: "Ứng dụng tra cứu Tử Vi Đẩu Số, Thần Số Học, 12 Cung Hoàng Đạo, Sim/CCCD, Lịch Âm Dương và bản sắc văn hóa các dân tộc Việt Nam theo hướng trực quan, hiện đại và dễ hiểu.",
+        app3_c1: "Tử Vi Đẩu Số",
+        app3_c2: "Thần Số Học",
+        app3_c3: "Lịch Âm Dương",
+        priv_kicker: "Minh bạch dữ liệu",
+        priv_title: "Quyền riêng tư đặt lên hàng đầu",
+        priv_desc: "Dữ liệu gia đình của bạn thuộc về chính bạn. Chúng tôi cam kết không bán dữ liệu cá nhân và minh bạch mọi quyền truy cập.",
+        t1_title: "Lưu trữ cục bộ (Local-First)",
+        t1_desc: "Toàn bộ cây gia phả, hình ảnh, ghi chú và tài chính gia đình được lưu trực tiếp trên thiết bị của người dùng. Chúng tôi không lưu trữ hồ sơ gia đình trên máy chủ trung gian.",
+        t2_title: "Quyền Google Drive (appDataFolder)",
+        t2_desc: "Trong Nhật Ký Gia Đình, quyền Google Drive chỉ được dùng khi người dùng chủ động đăng nhập để sao lưu/khôi phục tệp riêng của ứng dụng trong thư mục ẩn — không đọc hay chỉnh sửa bất kỳ tệp Drive cá nhân nào khác.",
+        t3_title: "Tuân thủ Google Play & AdMob",
+        t3_desc: "Chính sách quảng cáo, thanh toán Google Play Billing và tệp xác minh app-ads.txt được công khai đầy đủ trên tên miền chính thức craftbugvn.io.vn.",
+        sup_kicker: "Liên hệ & Xác minh",
+        sup_title: "Cần hỗ trợ hoặc góp ý?",
+        sup_desc: "Mọi yêu cầu hỗ trợ kỹ thuật, khôi phục dữ liệu, quyền riêng tư hoặc hợp tác xin gửi email cho chúng tôi. Chúng tôi phản hồi sớm nhất trong vòng 24–48 giờ làm việc.",
+        sup_email_official: "Email hỗ trợ chính thức",
+        sup_email_dev: "Email nhà phát triển",
+        sup_ads: "Tệp xác minh quảng cáo AdMob",
+        footer_rights: "Bảo lưu mọi quyền.",
+        footer_priv1: "Bảo mật Nhật Ký Gia Đình",
+        footer_priv2: "Bảo mật Nhật Ký Của Con",
+        footer_priv3: "Bảo mật Tinh Hoa Mệnh Lý"
+      },
+      en: {
+        nav_apps: "Apps",
+        nav_privacy: "Privacy",
+        nav_support: "Support",
+        hero_badge: "CraftbugVN • Independent Android Developer",
+        hero_title_1: "Preserving family memories,",
+        hero_title_2: "honoring every generation",
+        hero_lead: "Official homepage of CraftbugVN (Aquarius19 Studio) — crafting thoughtful, privacy-first Android apps designed for families, cultural heritage, and personal local-first storage.",
+        cta_play: "Get it on Google Play",
+        cta_privacy: "Privacy & Security",
+        cta_contact: "Contact Support",
+        stat_rating: "Google Play Rating",
+        stat_apps: "Published & Suite Apps",
+        stat_langs: "Auto Multilingual UI",
+        stat_privacy: "Private Drive Backup",
+        apps_kicker: "App Ecosystem",
+        apps_title: "Featured Products",
+        apps_desc: "Every application provides a clear, dedicated Privacy Policy and direct developer support.",
+        badge_live: "Live on Google Play",
+        app1_name: "Family Diary & 5-Gen Lineage",
+        app1_desc: "Preserve family memories, photos, keepsake notes, and a 5-generation family tree in one place. Includes lunar anniversary reminders, family finance logs, 9+ handcrafted artistic themes (Royal Heritage, 12 Zodiac Signs, Mythology), and private Google Drive backup.",
+        app1_c1: "5-Gen Family Tree",
+        app1_c2: "Lunar Calendar & Reminders",
+        app1_c3: "Google Drive Backup",
+        app1_c4: "Hi-Fi Studio Audio",
+        app1_c5: "VI / EN / 中文 Support",
+        btn_google_play: "Open on Google Play",
+        btn_privacy: "Privacy Policy",
+        pv_offline: "Offline-First",
+        pv_drive: "Private Drive",
+        pv_themes: "Light / Dark",
+        badge_baby: "Baby Journal & Tracker",
+        app2_name: "My Child's Diary (Nhật Ký Của Con)",
+        app2_desc: "Capture your child's growth journey every day: developmental milestones, photo keepsakes, vaccination schedules, and cherished family memories kept private.",
+        app2_c1: "Growth Milestones",
+        app2_c2: "Vaccination Schedule",
+        app2_c3: "Memory Albums",
+        badge_culture: "Culture & Reference",
+        app3_name: "Tinh Hoa Mệnh Lý",
+        app3_desc: "An intuitive reference app exploring traditional Eastern astrology, numerology, zodiac signs, lunar-solar calendars, and Vietnamese cultural heritage.",
+        app3_c1: "Eastern Astrology",
+        app3_c2: "Numerology",
+        app3_c3: "Lunar-Solar Calendar",
+        priv_kicker: "Data Transparency",
+        priv_title: "Privacy comes first",
+        priv_desc: "Your family data belongs strictly to you. We never sell personal data and keep every app permission transparent.",
+        t1_title: "Local-First Storage",
+        t1_desc: "Family trees, photos, journal entries, and finance records are stored directly on the user's device. We do not keep personal family records on intermediary servers.",
+        t2_title: "Google Drive Access (appDataFolder)",
+        t2_desc: "In Family Diary, Google Drive permission is used solely when users opt in to back up or restore app-created archives in their private hidden appDataFolder. Other Drive files are never read or modified.",
+        t3_title: "Google Play & AdMob Compliant",
+        t3_desc: "Billing disclosures, ad policies, and our verified app-ads.txt file are published openly on our owned domain craftbugvn.io.vn.",
+        sup_kicker: "Contact & Verification",
+        sup_title: "Need help or feedback?",
+        sup_desc: "For technical support, data recovery, privacy inquiries, or partnerships, please email us. We typically respond within 24–48 business hours.",
+        sup_email_official: "Official Support Email",
+        sup_email_dev: "Developer Contact Email",
+        sup_ads: "Authorized AdMob Sellers File",
+        footer_rights: "All rights reserved.",
+        footer_priv1: "Family Diary Privacy",
+        footer_priv2: "My Child's Diary Privacy",
+        footer_priv3: "Tinh Hoa Mệnh Lý Privacy"
+      }
+    };
+
+    const langBtn = document.getElementById("langToggle");
+    const themeBtn = document.getElementById("themeToggle");
+    const root = document.documentElement;
+
+    function applyLang(lang) {
+      const dict = i18n[lang] || i18n.vi;
+      root.setAttribute("lang", lang);
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      langBtn.textContent = lang === "vi" ? "EN" : "VI";
+      localStorage.setItem("craftbug_lang", lang);
+    }
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      const icon = document.getElementById("themeIcon");
+      if (theme === "light") {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      } else {
+        icon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      }
+      localStorage.setItem("craftbug_theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("craftbug_theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    const savedLang = localStorage.getItem("craftbug_lang") || "vi";
+    applyTheme(savedTheme);
+    applyLang(savedLang);
+
+    themeBtn.addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+    langBtn.addEventListener("click", () => {
+      applyLang(root.getAttribute("lang") === "vi" ? "en" : "vi");
+    });
+  </script>
 </body>
 </html>
