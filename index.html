@@ -416,28 +416,30 @@
       margin-bottom: 16px;
     }
     .app-icon {
-      width: 60px;
-      height: 60px;
+      width: 64px;
+      height: 64px;
       border-radius: 16px;
-      display: grid;
-      place-items: center;
+      overflow: hidden;
       flex-shrink: 0;
       border: 1px solid var(--border);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.48);
+      background: var(--bg-elevated);
+    }
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .app-icon.amber {
-      background: linear-gradient(135deg, rgba(245, 180, 81, 0.22) 0%, rgba(180, 83, 9, 0.35) 100%);
-      border-color: rgba(245, 180, 81, 0.45);
-      color: var(--gold);
+      border-color: rgba(245, 180, 81, 0.48);
     }
     .app-icon.sky {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(14, 116, 144, 0.3) 100%);
-      border-color: rgba(56, 189, 248, 0.35);
-      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: transparent;
     }
     .app-icon.violet {
-      background: linear-gradient(135deg, rgba(167, 139, 250, 0.22) 0%, rgba(109, 40, 217, 0.3) 100%);
-      border-color: rgba(167, 139, 250, 0.38);
-      color: var(--violet);
+      border-color: rgba(167, 139, 250, 0.42);
     }
     .status-badge {
       display: inline-flex;
@@ -510,85 +512,33 @@
       margin-top: auto;
     }
 
-    /* Visual mockup panel on right of featured card */
-    .preview-panel {
-      border-radius: var(--radius-lg);
-      background: linear-gradient(160deg, rgba(15, 23, 42, 0.95) 0%, rgba(28, 25, 23, 0.92) 100%);
-      border: 1px solid rgba(245, 180, 81, 0.28);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    /* Real App Screenshots Showcase on right of featured card */
+    .screens-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 14px;
-      color: #f8fafc;
+      align-items: center;
       position: relative;
       z-index: 1;
     }
-    .preview-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      color: #cbd5e1;
-      font-weight: 600;
+    .phone-shot {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(245, 180, 81, 0.35);
+      background: #0b0f17;
+      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .stars { color: #fbbf24; letter-spacing: 1px; }
-    .tree-viz {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 0;
+    .phone-shot:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 180, 81, 0.7);
     }
-    .tree-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+    .phone-shot img {
       width: 100%;
-    }
-    .tree-node {
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      border: 1px solid rgba(245, 180, 81, 0.35);
-      background: rgba(245, 180, 81, 0.12);
-      color: #fde68a;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .tree-node.male {
-      border-color: rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.12);
-      color: #bae6fd;
-    }
-    .tree-node.female {
-      border-color: rgba(244, 114, 182, 0.4);
-      background: rgba(244, 114, 182, 0.12);
-      color: #fbcfe8;
-    }
-    .tree-line {
-      width: 1.5px;
-      height: 12px;
-      background: rgba(245, 180, 81, 0.45);
-    }
-    .preview-foot {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.16);
-      padding-top: 12px;
-      text-align: center;
-    }
-    .preview-foot strong {
+      height: auto;
+      aspect-ratio: 9 / 20;
+      object-fit: cover;
       display: block;
-      font-size: 0.88rem;
-      color: #f5b451;
-    }
-    .preview-foot span {
-      font-size: 0.68rem;
-      color: #94a3b8;
     }
 
     /* Secondary App Cards Grid */
@@ -862,12 +812,8 @@
         <article class="featured-card">
           <div style="display:flex; flex-direction:column;">
             <div class="app-header">
-              <div class="app-icon amber" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3L3 9h18l-9-6z"/>
-                  <path d="M5 10v9M9 10v9M15 10v9M19 10v9"/>
-                  <path d="M3 19h18"/>
-                </svg>
+              <div class="app-icon amber">
+                <img src="/assets/icon-nhatkygiadinh.png" alt="Logo Nhật Ký Gia Đình" width="64" height="64" />
               </div>
               <div>
                 <span class="status-badge live">● <span data-i18n="badge_live">Đang phát hành trên Google Play</span></span>
@@ -898,45 +844,12 @@
             </div>
           </div>
 
-          <div class="preview-panel" aria-hidden="true">
-            <div class="preview-top">
-              <span>FAMILY LINEAGE • 5 GENERATIONS</span>
-              <span class="stars">★★★★★</span>
+          <div class="screens-showcase">
+            <div class="phone-shot">
+              <img src="/assets/screen-nkgd-profile.jpg" alt="Giao diện Hồ sơ thành viên Nhật Ký Gia Đình" loading="lazy" width="540" height="1200" />
             </div>
-            <div class="tree-viz">
-              <div class="tree-row">
-                <div class="tree-node" data-i18n="tree_g1">Đời 1 · Tổ Tiên</div>
-              </div>
-              <div class="tree-line"></div>
-              <div class="tree-row">
-                <div class="tree-node male" data-i18n="tree_gp1">Ông Nội</div>
-                <div class="tree-node female" data-i18n="tree_gp2">Bà Nội</div>
-              </div>
-              <div class="tree-line"></div>
-              <div class="tree-row">
-                <div class="tree-node male" data-i18n="tree_p1">Bố</div>
-                <div class="tree-node female" data-i18n="tree_p2">Mẹ</div>
-                <div class="tree-node male" data-i18n="tree_p3">Chú / Bác</div>
-              </div>
-              <div class="tree-line"></div>
-              <div class="tree-row">
-                <div class="tree-node female" data-i18n="tree_c1">Con gái</div>
-                <div class="tree-node male" data-i18n="tree_c2">Con trai</div>
-              </div>
-            </div>
-            <div class="preview-foot">
-              <div>
-                <strong>100%</strong>
-                <span data-i18n="pv_offline">Chạy offline</span>
-              </div>
-              <div>
-                <strong>appData</strong>
-                <span data-i18n="pv_drive">Drive riêng tư</span>
-              </div>
-              <div>
-                <strong>9+ Themes</strong>
-                <span data-i18n="pv_themes">Sáng / Tối</span>
-              </div>
+            <div class="phone-shot">
+              <img src="/assets/screen-nkgd-themes.jpg" alt="Bộ sưu tập 9 Giao diện nghệ thuật Nhật Ký Gia Đình" loading="lazy" width="540" height="1200" />
             </div>
           </div>
         </article>
@@ -945,13 +858,11 @@
         <div class="apps-grid">
           <article class="app-card">
             <div class="app-header">
-              <div class="app-icon sky" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 20c4.5-2.7 8-6.4 8-11a4.5 4.5 0 0 0-8-2.8A4.5 4.5 0 0 0 4 9c0 4.6 3.5 8.3 8 11z"/>
-                </svg>
+              <div class="app-icon sky">
+                <img src="/assets/icon-nhatkycuacon.png" alt="Logo Nhật Ký Của Con" width="64" height="64" />
               </div>
               <div>
-                <span class="status-badge suite" data-i18n="badge_baby">Nhật ký &amp; Theo dõi bé</span>
+                <span class="status-badge live">● <span data-i18n="badge_live">Đang phát hành trên Google Play</span></span>
                 <h3 data-i18n="app2_name">Nhật Ký Của Con</h3>
                 <span class="pkg-pill">com.nhatkycuacon.myapp</span>
               </div>
@@ -965,6 +876,9 @@
               <span class="chip" data-i18n="app2_c3">Album kỷ niệm</span>
             </div>
             <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.nhatkycuacon.myapp" target="_blank" rel="noopener" data-i18n="btn_google_play">
+                Mở trên Google Play
+              </a>
               <a class="btn btn-sm" href="https://craftbugvn.io.vn/nhatkycuacon-privacy/" data-i18n="btn_privacy">
                 Chính sách bảo mật
               </a>
@@ -973,16 +887,11 @@
 
           <article class="app-card">
             <div class="app-header">
-              <div class="app-icon violet" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9"/>
-                  <path d="M12 3a4.5 4.5 0 0 0 0 9 4.5 4.5 0 0 1 0 9"/>
-                  <circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none"/>
-                  <circle cx="12" cy="16.5" r="1.1" fill="currentColor" stroke="none"/>
-                </svg>
+              <div class="app-icon violet">
+                <img src="/assets/icon-tinhhoamenhly.png" alt="Logo Tinh Hoa Mệnh Lý" width="64" height="64" />
               </div>
               <div>
-                <span class="status-badge culture" data-i18n="badge_culture">Văn hóa &amp; Tra cứu</span>
+                <span class="status-badge culture" data-i18n="badge_culture">Đang thử nghiệm trên Google Play</span>
                 <h3 data-i18n="app3_name">Tinh Hoa Mệnh Lý</h3>
                 <span class="pkg-pill">com.tinhhoamenhly.app</span>
               </div>
@@ -1159,7 +1068,7 @@
         app2_c1: "Cột mốc phát triển",
         app2_c2: "Lịch tiêm chủng",
         app2_c3: "Album kỷ niệm",
-        badge_culture: "Văn hóa & Tra cứu",
+        badge_culture: "Đang thử nghiệm trên Google Play",
         app3_name: "Tinh Hoa Mệnh Lý",
         app3_desc: "Ứng dụng tra cứu Tử Vi Đẩu Số, Thần Số Học, 12 Cung Hoàng Đạo, Sim/CCCD, Lịch Âm Dương và bản sắc văn hóa các dân tộc Việt Nam theo hướng trực quan, hiện đại và dễ hiểu.",
         app3_c1: "Tử Vi Đẩu Số",
@@ -1230,7 +1139,7 @@
         app2_c1: "Growth Milestones",
         app2_c2: "Vaccination Schedule",
         app2_c3: "Memory Albums",
-        badge_culture: "Culture & Reference",
+        badge_culture: "Closed Testing on Google Play",
         app3_name: "Tinh Hoa Mệnh Lý",
         app3_desc: "An intuitive reference app exploring traditional Eastern astrology, numerology, zodiac signs, lunar-solar calendars, and Vietnamese cultural heritage.",
         app3_c1: "Eastern Astrology",
